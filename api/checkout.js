@@ -23,7 +23,16 @@ async function millida(path, options = {}) {
     headers:{ Authorization:'Bearer ' + process.env.MILLIDA_API_KEY, 'Content-Type':'application/json' },
     signal:AbortSignal.timeout(12000)
   });
-  if (!response.ok) throw new Error('Millida request failed: ' + response.status);
+  if (!response.ok) {
+    const error = new Error('Millida request failed: ' + response.status);
+    error.upstreamStatus = response.status;
+    if (path === '/invoices') {
+      const detail = await response.json().catch(() => null);
+      const message = typeof detail?.message === 'string' ? detail.message : '';
+      if (message) console.error('Millida invoice response:', message.replace(/mtk_live_[A-Za-z0-9_-]+/g, '[redacted]').slice(0, 300));
+    }
+    throw error;
+  }
   return response.json();
 }
 
@@ -51,24 +60,27 @@ module.exports = async function handler(req, res) {
   try {
     const products = await millida('/products');
     if (!Array.isArray(products)) throw new Error('configuration');
-    const used = new Set();
-    const items = body.items.map(({ id, quantity }) => {
-      const matches = products.filter(p => normalizeName(p.name) === normalizeName(names[id]) && p.priceKopecks === prices[id] * 100);
-      const product = matches.length === 1 ? matches[0] : null;
-      const productId = product?.id;
-      if (typeof productId !== 'string' || used.has(productId) || !product
-        || product.priceKopecks !== prices[id] * 100 || (Array.isArray(product.variants) && product.variants.length)) {
-        throw new Error('configuration');
+    const used = new Set(), servers = new Set(), items = [];
+    for (const { id, quantity } of body.items) {
+      const named = products.filter(p => normalizeName(p.name) === normalizeName(names[id]));
+      const matches = named.filter(p => p.priceKopecks === prices[id] * 100);
+      if (matches.length !== 1) return res.status(409).json({ error:'product_mismatch', item:id });
+      const product = matches[0];
+      if (typeof product.id !== 'string' || used.has(product.id) || (Array.isArray(product.variants) && product.variants.length)) {
+        return res.status(409).json({ error:'product_mismatch', item:id });
       }
-      used.add(productId);
-      return { productId, quantity };
-    });
+      used.add(product.id);
+      if (typeof product.serverId === 'string' && product.serverId) servers.add(product.serverId);
+      items.push({ productId:product.id, quantity });
+    }
+    if (servers.size > 1) return res.status(409).json({ error:'different_servers' });
+    const serverId = servers.size === 1 ? [...servers][0] : undefined;
     // Bind the retry identifier to the exact order without exposing the nickname in the ID.
     const digest = createHash('sha256').update(JSON.stringify([body.requestId, body.nickname, items])).digest('hex').slice(0, 32);
     const invoice = await millida('/invoices', {
       method:'POST',
       body:JSON.stringify({
-        externalId:'outlaw-' + digest, playerNickname:body.nickname, items,
+        externalId:'outlaw-' + digest, playerNickname:body.nickname, items, serverId,
         successUrl:site + '/shop.html?payment=return',
         failureUrl:site + '/shop.html?payment=return'
       })
@@ -80,6 +92,6 @@ module.exports = async function handler(req, res) {
     return res.status(200).json({ paymentUrl:url.href });
   } catch (error) {
     console.error('Checkout failed:', error.message);
-    return res.status(503).json({ error:'checkout_unavailable' });
+    return res.status(503).json({ error:error.upstreamStatus ? 'millida_rejected' : 'checkout_unavailable' });
   }
 };
