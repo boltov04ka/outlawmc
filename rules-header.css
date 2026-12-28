@@ -1,0 +1,46 @@
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  transition: background .2s ease, border-color .3s ease;
+}
+header.is-scrolled {
+  background: #141720e0;
+  backdrop-filter: blur(14px);
+  border-bottom-color: #596690;
+}
+.header-inner {
+  width: min(1210px, calc(100% - 32px));
+  margin: auto;
+  padding: 5px 0;
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+.brand { flex: 0 0 auto; }
+.menu { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex: 1; }
+.menu a { display: block; min-width: 0; }
+.header-inner img { display: block; max-width: 100%; height: auto; }
+.menu img { transition: transform .18s ease, filter .18s ease; }
+.menu img:hover { transform: translateY(-3px) scale(1.025); filter: brightness(1.12) drop-shadow(0 0 12px var(--neon, #819fff)); }
+.menu img[src$="shop.png"] { --neon: #ffc03c; }
+.menu img[src$="forum.png"] { --neon: #478fff; }
+.menu img[src$="rules.png"], .menu img[src$="youtube.png"] { --neon: #ff5050; }
+.menu img[src$="discord.png"] { --neon: #7564ff; }
+.menu img[src$="tiktok.png"] { --neon: #dc5bd2; }
+.menu img[src$="support.png"] { --neon: #2bdca1; }
+:root { --header-height: 65px; }
+.sidebar { top: calc(var(--header-height) + 16px); max-height: calc(100vh - var(--header-height) - 32px); }
+.chapter { scroll-margin-top: calc(var(--header-height) + 16px); }
+@media (max-width: 850px) {
+  .header-inner { flex-wrap: wrap; gap: 10px; padding: 10px 0; }
+  .menu { flex-basis: 100%; flex-wrap: wrap; justify-content: flex-start; }
+  .menu img { max-width: 120px; }
+  .sidebar { position: static; max-height: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  header, .menu img { transition: none; }
+  .menu img:hover { transform: none; }
+}

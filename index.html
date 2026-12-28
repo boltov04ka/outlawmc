@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OutlawMC</title>
+<style>
+* { box-sizing: border-box; }
+html { min-height: 100%; background: #101216; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 65% 440px at 50% 0%, rgba(76, 103, 190, .34), transparent 75%),
+    radial-gradient(ellipse 38% 250px at 75% 0%, rgba(113, 66, 180, .16), transparent 75%),
+    #101216;
+  background-repeat: no-repeat;
+}
+header {
+  width: 100%;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+header.is-scrolled {
+  background: rgba(20, 23, 32, .88);
+  backdrop-filter: blur(14px);
+
+}
+header::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, #698bff 28%, #a39bff 50%, #698bff 72%, transparent);
+  box-shadow: 0 0 10px rgba(105, 139, 255, .45);
+  opacity: 0;
+  transform: scaleX(.15);
+  transition: transform 420ms cubic-bezier(.22, 1, .36, 1), opacity 300ms ease;
+}
+header.is-scrolled::after {
+  opacity: .75;
+  transform: scaleX(1);
+}
+@media (prefers-reduced-motion: reduce) {
+  header::after { transition: none; }
+}
+.header-inner {
+  max-width: 1210px;
+  margin: 0 auto;
+  padding: 5px 28px;
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+.brand { flex: 0 0 auto; }
+.menu {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex: 1;
+}
+img { display: block; max-width: 100%; height: auto; }
+.menu img { min-width: 0; }
+@media (max-width: 850px) {
+  .header-inner { flex-wrap: wrap; gap: 12px; padding: 12px 16px; }
+  .menu { flex-wrap: wrap; justify-content: flex-start; flex-basis: 100%; }
+  .menu img { max-width: 132px; }
+}
+.cards {
+  width: min(1200px, calc(100% - 32px));
+  margin: 28px auto;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px 12px;
+  align-items: start;
+}
+.cards img { width: 100%; height: auto; }
+.cards .wide { grid-column: span 4; }
+.cards .half { grid-column: span 2; }
+@media (max-width: 540px) {
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin-top: 18px; }
+  .cards .wide, .cards .half { grid-column: span 2; }
+}
+.cards img, .menu img {
+  transition: transform 180ms ease, filter 180ms ease;
+  position: relative;
+}
+.cards img:hover, .menu img:hover {
+  transform: translateY(-3px) scale(1.025);
+  filter: brightness(1.12) drop-shadow(0 0 12px var(--neon, rgba(155, 190, 255, .45)));
+  z-index: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cards img, .menu img { transition: none; }
+  .cards img:hover, .menu img:hover { transform: none; }
+}
+img[src$="shop.png"], img[src$="magazin.png"] { --neon: rgba(255, 192, 52, .7); }
+img[src$="forum.png"] { --neon: rgba(70, 145, 255, .7); }
+img[src$="rules.png"], img[src$="rule.png"] { --neon: rgba(255, 75, 85, .7); }
+img[src$="discord.png"] { --neon: rgba(117, 100, 255, .7); }
+img[src$="youtube.png"] { --neon: rgba(255, 55, 55, .7); }
+img[src$="tiktok.png"] { --neon: rgba(220, 91, 210, .7); }
+img[src$="support.png"] { --neon: rgba(43, 220, 161, .7); }
+
+/* About OUTLAWMC */
+.about {
+  width: min(1200px, calc(100% - 32px));
+  margin: 64px auto 48px;
+  padding: clamp(18px, 3vw, 36px);
+  background: #17191d;
+  border: 1px solid #30343b;
+  clip-path: polygon(10px 0, calc(100% - 10px) 0, calc(100% - 10px) 10px, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 10px calc(100% - 10px), 0 calc(100% - 10px), 0 10px, 10px 10px);
+  color: #e8e9ed;
+}
+.about-heading { text-align: center; margin: 10px 0 30px; }
+.about-heading h2 { margin: 0; font: 800 clamp(30px, 4vw, 48px)/1.12 system-ui, sans-serif; letter-spacing: -.045em; }
+.about-heading h2 span { color: #e9ad51; }
+.about-heading p { margin: 10px 0 0; color: #a6aab3; font: 600 13px/1.5 system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+.about-list { display: grid; gap: 14px; }
+.about-item {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+  padding: clamp(16px, 2.4vw, 28px);
+  background: #232529;
+  border: 1px solid #383b42;
+}
+.about-icon { width: 82px; height: 82px; display: grid; place-items: center; background: #191c22; border: 1px solid #383c44; }
+.about-icon svg { width: 62px; height: 62px; image-rendering: pixelated; }
+.about-item h3 { font: 750 clamp(19px, 2.2vw, 27px)/1.25 system-ui, sans-serif; margin: 0 0 8px; }
+.about-item p, .about-item li { color: #b9bec8; font: 400 16px/1.65 system-ui, sans-serif; }
+.about-item p { margin: 0; }
+.about-item details { margin-top: 10px; }
+.about-item summary { width: fit-content; color: #e9ad51; cursor: pointer; font: 650 14px/1.6 system-ui, sans-serif; }
+.about-item details p, .about-item details ul { margin: 8px 0 0; }
+.about-item details ul { padding-left: 22px; }
+.about-item summary:focus-visible { outline: 2px solid #e9ad51; outline-offset: 4px; }
+@media (max-width: 600px) {
+  .about { margin-top: 36px; }
+  .about-item { grid-template-columns: 48px minmax(0, 1fr); gap: 12px; }
+  .about-icon { width: 48px; height: 48px; }
+  .about-icon svg { width: 36px; height: 36px; }
+  .about-item p, .about-item li { font-size: 14px; }
+}
+
+
+.about-icon { color: #fff; background: transparent; border: 0; }
+.about-icon svg { width: 56px; height: 56px; }
+.about-copy > p + p, .detail-body p + p { margin-top: 10px; }
+.about-details summary {
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 13px;
+  border: 1px solid #51535a;
+  border-radius: 8px;
+  color: #e9c486;
+  background: #2a2c31;
+  transition: background-color .22s ease, border-color .22s ease, box-shadow .22s ease, transform .22s ease;
+}
+.about-details summary::-webkit-details-marker { display: none; }
+.about-details summary:hover { background: #353035; border-color: #c89652; box-shadow: 0 0 16px #e9ad5126; transform: translateY(-1px); }
+.detail-arrow { width: 7px; height: 7px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg) translateY(-2px); transition: transform .3s ease; }
+.about-details.is-open .detail-arrow { transform: rotate(225deg) translate(-1px, -1px); }
+.detail-body { overflow: hidden; }
+.detail-body h4 { margin: 18px 0 4px; color: #e4c18b; font: 700 17px/1.4 system-ui, sans-serif; }
+.detail-body p:last-child { padding-bottom: 4px; }
+@media (max-width: 600px) {
+  .about-icon svg { width: 34px; height: 34px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .about-details summary, .detail-arrow { transition: none; }
+}
+
+
+@font-face {
+  font-family: "Press Start 2P";
+  src: url("fonts/PressStart2P-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+.about-heading h2, .about-heading p {
+  font-family: "Press Start 2P", monospace;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.about-heading h2 { font-size: clamp(18px, 2.7vw, 34px); line-height: 1.55; }
+.about-heading p { font-size: clamp(8px, 1.05vw, 13px); line-height: 1.8; text-transform: none; }
+.about, .about-item, .about-details summary {
+  --step: 8px;
+  --half-step: 4px;
+  --pixel-corners: polygon(
+    var(--step) 0, calc(100% - var(--step)) 0,
+    calc(100% - var(--step)) var(--half-step), calc(100% - var(--half-step)) var(--half-step),
+    calc(100% - var(--half-step)) var(--step), 100% var(--step),
+    100% calc(100% - var(--step)), calc(100% - var(--half-step)) calc(100% - var(--step)),
+    calc(100% - var(--half-step)) calc(100% - var(--half-step)), calc(100% - var(--step)) calc(100% - var(--half-step)),
+    calc(100% - var(--step)) 100%, var(--step) 100%,
+    var(--step) calc(100% - var(--half-step)), var(--half-step) calc(100% - var(--half-step)),
+    var(--half-step) calc(100% - var(--step)), 0 calc(100% - var(--step)),
+    0 var(--step), var(--half-step) var(--step),
+    var(--half-step) var(--half-step), var(--step) var(--half-step)
+  );
+  clip-path: var(--pixel-corners);
+}
+.about, .about-item {
+  position: relative;
+  isolation: isolate;
+  border: 0;
+  background: #414650;
+}
+.about::before, .about-item::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  clip-path: var(--pixel-corners);
+  pointer-events: none;
+}
+.about::before { background: #17191d; }
+.about-item { background: #41434a; --step: 10px; --half-step: 5px; }
+.about-item::before { background: #232529; }
+.about-details summary {
+  --step: 6px;
+  --half-step: 3px;
+  border-radius: 0;
+}
+.about-details summary:focus-visible {
+  outline: none;
+  background: #484035;
+  box-shadow: inset 0 0 0 2px #e9c486;
+}
+
+
+.site-footer {
+  --corner: 10px;
+  margin-top: 56px;
+  background: #383d47;
+  clip-path: polygon(var(--corner) 0, calc(100% - var(--corner)) 0,
+    calc(100% - var(--corner)) 5px, calc(100% - 5px) 5px,
+    calc(100% - 5px) var(--corner), 100% var(--corner),
+    100% 100%, 0 100%, 0 var(--corner), 5px var(--corner), 5px 5px, var(--corner) 5px);
+}
+.footer-surface {
+  padding: 2px 0 0;
+  background: #1b1d22;
+  clip-path: polygon(10px 0, calc(100% - 10px) 0, calc(100% - 10px) 5px,
+    calc(100% - 5px) 5px, calc(100% - 5px) 10px, 100% 10px, 100% 100%,
+    0 100%, 0 10px, 5px 10px, 5px 5px, 10px 5px);
+}
+.footer-inner { width: min(1200px, calc(100% - 32px)); margin: auto; padding: 26px 0 24px; }
+.footer-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-bottom: 18px; border-bottom: 1px solid #353842; }
+.footer-brand { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.footer-brand img { width: 197px; height: auto; }
+.footer-tag { color: #b2b7c2; font: 500 14px/1.5 system-ui, sans-serif; }
+.footer-language { display: inline-flex; gap: 7px; align-items: center; color: #c3c7d0; font: 500 14px/1.5 system-ui, sans-serif; }
+.footer-language svg { width: 18px; height: 18px; }
+.footer-bottom { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 24px; padding-top: 16px; color: #a7adba; font: 400 13px/1.65 system-ui, sans-serif; }
+.footer-bottom p { margin: 0; }
+@media (max-width: 650px) {
+  .site-footer { margin-top: 28px; }
+  .footer-top { align-items: flex-start; flex-wrap: wrap; }
+  .footer-bottom { grid-template-columns: 1fr; gap: 8px; }
+}
+
+
+
+#language-select {
+  color: #e6e8ef;
+  background: #292c33;
+  border: 1px solid #484d59;
+  border-radius: 0;
+  padding: 7px 10px;
+  font: 500 14px/1.4 system-ui, sans-serif;
+  cursor: pointer;
+}
+#language-select:focus-visible { outline: 2px solid #e9c486; outline-offset: 3px; }
+
+.social-link { display: block; min-width: 0; }
+.social-link:focus-visible { outline: 2px solid #e9c486; outline-offset: 4px; }
+
+.rules-link { display: block; min-width: 0; }
+.rules-link:focus-visible { outline: 2px solid #e9c486; outline-offset: 4px; }
+.store-link { display: block; min-width: 0; }
+.store-link:focus-visible { outline: 2px solid #e9c486; outline-offset: 4px; }
+</style>
+<link rel="stylesheet" href="pixel-frames.css">
+<link rel="stylesheet" href="site-ui.css">
+<link rel="stylesheet" href="site-motion.css">
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="brand"><img src="assets/brand.png" alt="OutlawMC" width="197" height="36"></div>
+    <nav class="menu" aria-label="Главное меню">
+      <a class="store-link" href="shop.html"><img src="assets/shop.png" alt="Магазин" width="124" height="44"></a>
+      <a class="social-link" href="https://discord.gg/sxZyCHKrxQ" target="_blank" rel="noopener noreferrer"><img src="assets/forum.png" alt="Форум" width="127" height="44"></a>
+      <a class="rules-link" href="rules.html"><img src="assets/rules.png" alt="Правила" width="128" height="44"></a>
+      <a class="social-link" href="https://discord.gg/VMtTcJazgv" target="_blank" rel="noopener noreferrer"><img src="assets/discord.png" alt="Discord" width="132" height="44"></a>
+      <a class="social-link" href="https://www.youtube.com/@deshrusts" target="_blank" rel="noopener noreferrer"><img src="assets/youtube.png" alt="YouTube" width="131" height="44"></a>
+      <a class="social-link" href="https://www.tiktok.com/@deshrust" target="_blank" rel="noopener noreferrer"><img src="assets/tiktok.png" alt="TikTok" width="114" height="44"></a>
+      <a class="social-link" href="https://discord.gg/MwZtKPTv7Q" target="_blank" rel="noopener noreferrer"><img src="assets/support.png" alt="Support" width="125" height="44"></a>
+    </nav>
+  </div>
+</header>
+<main class="cards" aria-label="Разделы сервера">
+  <div class="card-tile wide"><a class="store-link" href="shop.html"><img src="cards/magazin.png" alt="Магазин — привилегии и ресурсы"></a></div>
+  <div class="card-tile half"><a class="social-link" href="https://discord.gg/sxZyCHKrxQ" target="_blank" rel="noopener noreferrer"><img src="cards/forum.png" alt="Форум — общение и новости"></a></div>
+  <div class="card-tile half"><a class="rules-link" href="rules.html"><img src="cards/rule.png" alt="Правила — читай перед игрой"></a></div>
+  <div class="card-tile"><a class="social-link" href="https://discord.gg/VMtTcJazgv" target="_blank" rel="noopener noreferrer"><img src="cards/discord.png" alt="Discord"></a></div>
+  <div class="card-tile"><a class="social-link" href="https://www.youtube.com/@deshrusts" target="_blank" rel="noopener noreferrer"><img src="cards/youtube.png" alt="YouTube"></a></div>
+  <div class="card-tile"><a class="social-link" href="https://www.tiktok.com/@deshrust" target="_blank" rel="noopener noreferrer"><img src="cards/tiktok.png" alt="TikTok"></a></div>
+  <div class="card-tile"><a class="social-link" href="https://discord.gg/MwZtKPTv7Q" target="_blank" rel="noopener noreferrer"><img src="cards/support.png" alt="Поддержка"></a></div>
+</main>
+<section class="about" aria-labelledby="about-title">
+<div class="about-heading"><h2 id="about-title">Про OUTLAWMC <span>подробно</span></h2><p>Всё о мире и механиках сервера</p></div>
+<div class="about-list">
+<article class="about-item"><div class="about-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-5 5-5 13 0 18 5-5 5-13 0-18z"/></svg></div><div class="about-copy"><h3>Добро пожаловать на Дикий Запад</h3>
+<p>OUTLAWMC — Minecraft-сервер в атмосфере Дикого Запада, где твоя история складывается из решений. Здесь рядом существуют охотники за преступниками, искатели сокровищ и игроки, готовые рискнуть деньгами ради награды. Можно сосредоточиться на приключениях, изучать сюжет или попробовать себя в роли шерифа.</p>
+<p>У мира есть собственные правила. Убийство другого игрока приносит розыск, данжи предлагают разный лут, а ресурсы приходится хранить на складах. Каждая из этих систем влияет на то, чем ты займёшься в следующий раз.</p>
+<details class="about-details"><summary>Подробнее <span class="detail-arrow" aria-hidden="true"></span></summary><div class="detail-body">
+<h4>Как начать</h4><p>Для начала разберись с розыском и хранением ресурсов. Затем можно выбрать подходящий данж, приобрести коня для более быстрого передвижения или заняться небольшим сюжетом.</p>
+<h4>Как выбрать свой путь</h4><p>Если тебе интереснее сражения между игроками, учитывай последствия убийств. Если хочется испытаний с боссами, сравнивай данжи по сложности и луту. Путь шерифа подойдёт тем, кто хочет ловить разыскиваемых игроков.</p>
+<h4>Два примера развития</h4><p>Можно начать с накопления ресурсов, приобрести склад и постепенно расширять его, а затем отправиться за лутом в данж. Другой вариант — пройти сюжет, выбрать путь шерифа и уделить больше внимания охоте на игроков. Эти цели можно сочетать и менять по ходу игры.</p></div></details></div></article>
+<article class="about-item"><div class="about-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18H6zM9 7h6M9 11h6M9 15h6M9 18h4"/></svg></div><div class="about-copy"><h3>Розыск, награды и последствия PvP</h3>
+<p>За убийство другого игрока ты получаешь розыск. Это делает нападение рискованным решением даже тогда, когда у цели уже есть розыск. Игрок, который убьёт разыскиваемого, получит денежную награду и сам станет разыскиваемым.</p>
+<p>Когда убивают тебя, ты теряешь часть денег и свой розыск. Поэтому перед боем стоит учитывать и возможную награду, и сумму, которой ты рискуешь. Победа над разыскиваемым игроком может пополнить твой кошелёк, но после неё за тобой тоже начнут охотиться.</p>
+<details class="about-details"><summary>Подробнее <span class="detail-arrow" aria-hidden="true"></span></summary><div class="detail-body">
+<h4>Пример ситуации</h4><p>Ты видишь игрока с розыском и решаешь напасть. Если победишь, получишь деньги и розыск. Если после этого тебя убьют, потеряешь часть денег и свой розыск. Так даже удачная охота может привести к новой опасности.</p>
+<h4>Что учитывать</h4><p>Розыск получают и за убийство обычного игрока, и за убийство разыскиваемого. Награда деньгами связана именно с убийством игрока с розыском. Размер награды и потери здесь не указан, поэтому оценивай риск по ситуации в игре.</p>
+<h4>Как меняется риск</h4><p>Представь, что у тебя уже есть деньги, а рядом появился разыскиваемый игрок. Награда может быть привлекательной, но после победы у тебя появится розыск. Если тебя убьют, часть денег будет потеряна. Поэтому итог охоты зависит и от того, удастся ли тебе пережить следующую встречу.</p><h4>Что происходит с розыском</h4><p>Когда тебя убивают, твой розыск снимается. Это не возвращает потерянную часть денег. После возрождения оцени свои запасы и реши, готов ли ты снова вступать в бой.</p></div></details></div></article>
+<article class="about-item"><div class="about-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V9h3V4h3v5h6V4h3v5h3v12zM9 21v-6a3 3 0 0 1 6 0v6M6 12h2M16 12h2"/></svg></div><div class="about-copy"><h3>Пять данжей с разным лутом и боссами</h3>
+<p>На OUTLAWMC есть 5 данжей. В каждом свой лут, а боссы отличаются по сложности. Можно выбрать испытание под свой опыт или вернуться к более сложному противнику позже, когда будешь готов рискнуть ради других наград.</p>
+<p>Разница между данжами важна при выборе цели. Если тебе нужны определённые ресурсы, обращай внимание на лут. Если хочется проверить себя в бою, ориентируйся на сложность босса. Один и тот же маршрут подходит не для каждой задачи.</p>
+<details class="about-details"><summary>Подробнее <span class="detail-arrow" aria-hidden="true"></span></summary><div class="detail-body">
+<h4>Как выбирать испытание</h4><p>Сначала реши, что тебе важнее в этот заход. Для поиска ресурсов сравнивай награды, а для тренировки боевых навыков выбирай босса по силам. Не обязательно начинать с самого трудного испытания.</p>
+<h4>После прохождения</h4><p>Подумай, какие ресурсы оставить на складе и сколько свободных слотов у тебя есть. Если места не хватает, склад можно постепенно расширить за деньги.</p>
+<h4>Пример выбора данжа</h4><p>Допустим, один данж интересен тебе из-за лута, а другой — из-за сложного босса. Если сейчас важнее пополнить запасы, начни с наград. Если хочется испытать себя, ориентируйся на сложность босса. Конкретный выбор зависит от того, что ты хочешь получить в этом походе.</p><h4>Подготовка к походу</h4><p>Перед выходом проверь, какие ресурсы тебе нужны и сколько места осталось на складе. Сравни сложность испытания со своим опытом. После похода можно пересмотреть планы и выбрать другой данж с отличающимся лутом.</p></div></details></div></article>
+<article class="about-item"><div class="about-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 2.8 6 6.7.8-5 4.5 1.4 6.6-5.9-3.4-5.9 3.4 1.4-6.6-5-4.5L9.2 8z"/></svg></div><div class="about-copy"><h3>Небольшой сюжет и профессия шерифа</h3>
+<p>На сервере есть небольшой сюжет, через который можно пройти и стать шерифом. Роль связана с охотой на игроков. Если тебе интересна сторона закона в мире Дикого Запада, сюжет даёт возможность выбрать это направление развития.</p>
+<p>Игроки с розыском остаются целью для охоты, но обычное убийство разыскиваемого тоже приносит розыск и деньги. При выборе пути шерифа учитывай общие правила PvP и внимательно следи за тем, кого преследуешь.</p>
+<details class="about-details"><summary>Подробнее <span class="detail-arrow" aria-hidden="true"></span></summary><div class="detail-body">
+<h4>Путь через сюжет</h4><p>Пройди небольшой сюжет сервера, чтобы получить возможность стать шерифом. Это один из способов познакомиться с миром и выбрать роль, связанную с ловлей игроков.</p>
+<h4>Привилегия</h4><p>С соответствующей донатной привилегией стать шерифом можно без сюжетного прохождения. Если хочешь пройти сюжет ради самой истории, этот путь остаётся доступным.</p>
+<h4>Роль шерифа</h4><p>Шериф — роль для игрока, который хочет ловить других игроков. Система розыска помогает понять, кто уже совершил убийство. При этом награда за убийство разыскиваемого связана с получением собственного розыска по общим правилам сервера.</p><h4>Выбор способа</h4><p>Если тебе интересна история сервера, начни с сюжета. Если у тебя есть соответствующая привилегия и ты хочешь сразу получить возможность стать шерифом, сюжетное прохождение можно пропустить.</p></div></details></div></article>
+<article class="about-item"><div class="about-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21h13M7 21l2-7-3-3 4-5 1-4 3 4 4 2 3 5-3 3-5-2-2 7M15 8h.1"/></svg></div><div class="about-copy"><h3>Кони и быстрое передвижение</h3>
+<p>Для более быстрого передвижения по миру можно покупать коней. Они пригодятся, когда нужно добраться до следующего места и сократить время в дороге. Особенно удобно держать эту возможность в уме при планировании походов по серверу.</p>
+<p>Перед покупкой подумай, как часто ты перемещаешься между интересующими тебя местами. Если много времени уходит на дорогу, конь может стать полезной покупкой. При этом деньги также нужны для складов и расширения их вместимости.</p>
+<details class="about-details"><summary>Подробнее <span class="detail-arrow" aria-hidden="true"></span></summary><div class="detail-body">
+<h4>Когда пригодится конь</h4><p>Кони полезны тем, кто часто меняет направление, отправляется к новым испытаниям или возвращается к складу с ресурсами. Они помогают быстрее перемещаться, а выбор момента покупки остаётся за тобой.</p>
+<h4>Планирование расходов</h4><p>Сравни пользу быстрого передвижения с другими целями. Если склад уже заполнен, возможно, сначала захочешь купить дополнительные слоты. Если места достаточно, можно накопить на коня.</p>
+<h4>Пример маршрута</h4><p>Если ты планируешь несколько поездок по миру, конь поможет сократить время перемещения. Это особенно заметно, когда хочется быстрее добраться до следующего места после посещения склада или очередного испытания.</p><h4>Что стоит помнить</h4><p>Покупка коня связана с передвижением. Для хранения ресурсов по-прежнему нужен склад, а для увеличения его вместимости — дополнительные слоты. Учитывай эти расходы, когда распределяешь деньги.</p></div></details></div></article>
+<article class="about-item"><div class="about-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l9-5 9 5v12H3zM3 8h18M8 20v-8h8v8M8 15h8M8 18h8"/></svg></div><div class="about-copy"><h3>Склады вместо строительства домов</h3>
+<p>Строить дома на сервере нельзя. Для хранения ресурсов используется система складов. Ты покупаешь склад и складываешь туда ресурсы, которые хочешь оставить на потом. У обычного склада начальная вместимость составляет 12 слотов.</p>
+<p>Если места становится мало, за деньги можно покупать дополнительные слоты по одному. Так ты расширяешь склад постепенно и платишь за столько свободного места, сколько нужно сейчас. Следи за вместимостью после походов в данжи и перед накоплением больших запасов.</p>
+<details class="about-details"><summary>Подробнее <span class="detail-arrow" aria-hidden="true"></span></summary><div class="detail-body">
+<h4>Как работает расширение</h4><p>Начни с 12 слотов обычного склада. Когда они заполнятся, можно купить один дополнительный слот, а позже ещё один. Для расширения не нужно сразу покупать большой пакет слотов.</p>
+<h4>Пример хранения</h4><p>Допустим, после похода в данж ты принёс новые ресурсы, а свободных ячеек почти нет. Можно оставить на складе самые нужные ресурсы и постепенно докупить место для остальных. Донатная привилегия даёт 32 начальных слота склада.</p>
+<h4>Пример расширения по одному слоту</h4><p>У обычного склада 12 стартовых слотов. После покупки одного дополнительного слота их станет 13, после следующей покупки — 14. Расширять вместимость можно постепенно, по мере появления новых ресурсов.</p><h4>Обычный склад и привилегия</h4><p>При донатной привилегии склад начинается с 32 слотов. Разница со стандартным стартом составляет 20 слотов. При этом обычное расширение за деньги позволяет увеличивать вместимость по одному слоту.</p></div></details></div></article>
+<article class="about-item"><div class="about-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="9" cy="6" rx="6" ry="3"/><path d="M3 6v5c0 2 3 3 6 3M15 6v3M3 11v5c0 2 3 3 6 3"/><ellipse cx="16" cy="13" rx="5" ry="3"/><path d="M11 13v5c0 2 2 3 5 3s5-1 5-3v-5"/></svg></div><div class="about-copy"><h3>Донат и список привилегий</h3>
+<p>Донат на OUTLAWMC даёт несколько конкретных удобств. С привилегией начальная вместимость склада составляет 32 слота. Также доступен кастомный префикс в TAB, вход на сервер без очереди и возможность стать шерифом без прохождения сюжета.</p>
+<p>Обычный игрок может получить склад на 12 стартовых слотов и расширять его за игровые деньги по одному слоту. Стать шерифом можно через сюжет. Привилегии помогают с вместимостью, оформлением и доступом, а перечисленные игровые пути остаются доступны и без доната.</p>
+<details class="about-details"><summary>Подробнее <span class="detail-arrow" aria-hidden="true"></span></summary><div class="detail-body">
+<h4>Что входит в привилегию</h4><p>32 стартовых слота склада дают больше места с самого начала. Кастомный префикс отображается в TAB. Вход без очереди удобен при высокой нагрузке, а возможность стать шерифом без сюжета экономит время на сюжетном прохождении.</p>
+<h4>Что доступно без доната</h4><p>Можно покупать склад, расширять его за деньги, проходить сюжет ради роли шерифа, исследовать все 5 данжей и покупать коней. Выбирай привилегию с учётом того, какие из её удобств тебе действительно нужны.</p>
+<h4>Как оценить привилегию</h4><p>Если тебе важно сразу иметь больше места, обрати внимание на 32 стартовых слота. Если часто заходишь в часы высокой нагрузки, полезным может быть вход без очереди. Кастомный префикс меняет отображение в TAB, а возможность стать шерифом без сюжета сокращает путь к этой роли.</p><h4>Игровые цели без привилегии</h4><p>Для обычного игрока остаются доступны сюжетный путь шерифа, покупка коней, данжи и расширение склада за деньги. Выбор привилегии зависит от удобств, которые нужны лично тебе.</p></div></details></div></article>
+</div>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-surface">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img src="assets/brand.png" alt="OUTLAWMC" width="197" height="36">
+          <span class="footer-tag">Minecraft · Дикий Запад</span>
+        </div>
+        <label class="footer-language" data-no-i18n><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-5 5-5 13 0 18 5-5 5-13 0-18z"/></svg><select id="language-select" aria-label="Язык сайта">
+  <option value="ru">Русский</option>
+  <option value="en">English</option>
+  <option value="kk">Қазақша</option>
+  <option value="uk">Українська</option>
+</select></label>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2027 OUTLAWMC. Все права защищены.</p>
+        <p>OUTLAWMC — независимый игровой проект. Он не связан с Mojang Studios или Microsoft и не одобрен ими. Minecraft и связанные с ним обозначения принадлежат их соответствующим правообладателям.</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const header = document.querySelector('header');
+  function updateHeader() {
+    header.classList.toggle('is-scrolled', window.scrollY > 0);
+  }
+  window.addEventListener('scroll', updateHeader, { passive: true });
+  window.addEventListener('pageshow', updateHeader);
+  updateHeader();
+</script>
+
+<script>
+  document.querySelectorAll('.about-details').forEach(details => {
+    const summary = details.querySelector('summary');
+    const body = details.querySelector('.detail-body');
+    let animation = null;
+    let expanded = false;
+    summary.addEventListener('click', event => {
+      event.preventDefault();
+      expanded = !expanded;
+      const from = details.open ? body.getBoundingClientRect().height : 0;
+      if (animation) animation.cancel();
+      details.open = true;
+      details.classList.toggle('is-open', expanded);
+      const to = expanded ? body.scrollHeight : 0;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        details.open = expanded;
+        body.style.height = '';
+        return;
+      }
+      animation = body.animate(
+        [{ height: from + 'px', opacity: from ? 1 : 0 }, { height: to + 'px', opacity: expanded ? 1 : 0 }],
+        { duration: 320, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'both' }
+      );
+      const current = animation;
+      current.onfinish = () => {
+        if (animation !== current) return;
+        details.open = expanded;
+        current.cancel();
+        animation = null;
+      };
+    });
+  });
+</script>
+
+<script src="translations.js"></script>
+<script src="language.js"></script>
+<script src="language-picker.js"></script>
+<script src="site-motion.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+

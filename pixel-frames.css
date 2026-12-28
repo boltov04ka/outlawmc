@@ -1,0 +1,126 @@
+:where(.about, .about-item, .about-details summary, .hero, .toc, .search-box,
+  .chapter, .chapter-index, .badges span, .plus-card, .plus-emblem, .product-card, .catalog-tab,
+  .site-footer, .footer, .cart-panel, .cart-trigger, .cart-add, .cart-action, .cart-close, .language-trigger, .language-popover, .deal-badge, .currency-mark, .cart-count, .shop-toast) {
+  --frame-step: 10px;
+  --frame-half: 5px;
+  --frame-line: #414650;
+  --frame-fill: #20232a;
+  --frame-ring: polygon(evenodd, var(--frame-step) 0, calc(100% - var(--frame-step)) 0,
+    calc(100% - var(--frame-step)) var(--frame-half), calc(100% - var(--frame-half)) var(--frame-half),
+    calc(100% - var(--frame-half)) var(--frame-step), 100% var(--frame-step),
+    100% calc(100% - var(--frame-step)), calc(100% - var(--frame-half)) calc(100% - var(--frame-step)),
+    calc(100% - var(--frame-half)) calc(100% - var(--frame-half)), calc(100% - var(--frame-step)) calc(100% - var(--frame-half)),
+    calc(100% - var(--frame-step)) 100%, var(--frame-step) 100%,
+    var(--frame-step) calc(100% - var(--frame-half)), var(--frame-half) calc(100% - var(--frame-half)),
+    var(--frame-half) calc(100% - var(--frame-step)), 0 calc(100% - var(--frame-step)),
+    0 var(--frame-step), var(--frame-half) var(--frame-step),
+    var(--frame-half) var(--frame-half), var(--frame-step) var(--frame-half), var(--frame-step) 0, calc(var(--frame-step) + 1px) 1px, calc(100% - var(--frame-step) - 1px) 1px,
+    calc(100% - var(--frame-step) - 1px) calc(var(--frame-half) + 1px), calc(100% - var(--frame-half) - 1px) calc(var(--frame-half) + 1px),
+    calc(100% - var(--frame-half) - 1px) calc(var(--frame-step) + 1px), calc(100% - 1px) calc(var(--frame-step) + 1px),
+    calc(100% - 1px) calc(100% - var(--frame-step) - 1px), calc(100% - var(--frame-half) - 1px) calc(100% - var(--frame-step) - 1px),
+    calc(100% - var(--frame-half) - 1px) calc(100% - var(--frame-half) - 1px), calc(100% - var(--frame-step) - 1px) calc(100% - var(--frame-half) - 1px),
+    calc(100% - var(--frame-step) - 1px) calc(100% - 1px), calc(var(--frame-step) + 1px) calc(100% - 1px),
+    calc(var(--frame-step) + 1px) calc(100% - var(--frame-half) - 1px), calc(var(--frame-half) + 1px) calc(100% - var(--frame-half) - 1px),
+    calc(var(--frame-half) + 1px) calc(100% - var(--frame-step) - 1px), 1px calc(100% - var(--frame-step) - 1px),
+    1px calc(var(--frame-step) + 1px), calc(var(--frame-half) + 1px) calc(var(--frame-step) + 1px),
+    calc(var(--frame-half) + 1px) calc(var(--frame-half) + 1px), calc(var(--frame-step) + 1px) calc(var(--frame-half) + 1px),
+    calc(var(--frame-step) + 1px) 1px);
+  --frame-shape: polygon(
+    var(--frame-step) 0, calc(100% - var(--frame-step)) 0,
+    calc(100% - var(--frame-step)) var(--frame-half), calc(100% - var(--frame-half)) var(--frame-half),
+    calc(100% - var(--frame-half)) var(--frame-step), 100% var(--frame-step),
+    100% calc(100% - var(--frame-step)), calc(100% - var(--frame-half)) calc(100% - var(--frame-step)),
+    calc(100% - var(--frame-half)) calc(100% - var(--frame-half)), calc(100% - var(--frame-step)) calc(100% - var(--frame-half)),
+    calc(100% - var(--frame-step)) 100%, var(--frame-step) 100%,
+    var(--frame-step) calc(100% - var(--frame-half)), var(--frame-half) calc(100% - var(--frame-half)),
+    var(--frame-half) calc(100% - var(--frame-step)), 0 calc(100% - var(--frame-step)),
+    0 var(--frame-step), var(--frame-half) var(--frame-step),
+    var(--frame-half) var(--frame-half), var(--frame-step) var(--frame-half)
+  );
+}
+:is(.about, .about-item, .about-details summary, .hero, .toc, .search-box,
+  .chapter, .chapter-index, .badges span, .plus-card, .plus-emblem, .product-card, .catalog-tab,
+  .site-footer, .footer, .cart-panel, .cart-trigger, .cart-add, .cart-action, .cart-close, .language-trigger, .language-popover, .deal-badge, .currency-mark, .cart-count, .shop-toast) {
+  position: relative;
+  isolation: isolate;
+  border: 0;
+  background: var(--frame-line);
+  clip-path: var(--frame-shape);
+}
+:is(.about, .about-item, .about-details summary, .hero, .toc, .search-box,
+  .chapter, .chapter-index, .badges span, .plus-card, .plus-emblem, .product-card, .catalog-tab,
+  .site-footer, .footer, .cart-panel, .cart-trigger, .cart-add, .cart-action, .cart-close, .language-trigger, .language-popover, .deal-badge, .currency-mark, .cart-count, .shop-toast)::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  background: var(--frame-fill);
+  clip-path: var(--frame-shape);
+  pointer-events: none;
+}
+.about { --frame-line: #414650; --frame-fill: #17191d; }
+.about-item { --frame-fill: #232529; --frame-step: 10px; }
+.about-details summary {
+  --frame-step: 6px; --frame-half: 3px;
+  --frame-line: #665b49; --frame-fill: #2a2c31;
+  background: var(--frame-line);
+}
+.about-details summary:hover, .about-details summary:focus-visible {
+  --frame-line: #e9ad51; --frame-fill: #353035;
+  background: var(--frame-line);
+}
+.hero { --frame-fill: linear-gradient(120deg, #292a30, #1c202a 65%, #22283a); --frame-line: #454957; }
+.toc, .search-box, .chapter { --frame-fill: #1b1e24; --frame-line: #343943; }
+.chapter-index, .badges span {
+  --frame-step: 6px; --frame-half: 3px;
+  --frame-fill: #3a2e20; --frame-line: #745632;
+}
+.plus-card { --frame-fill: linear-gradient(120deg, #30271e, #20232b 65%); --frame-line: #8b673b; }
+.plus-emblem { --frame-fill: #3c3020; --frame-line: #9a703a; --frame-step: 8px; --frame-half: 4px; }
+.site-footer, .footer { --frame-fill: #1b1d22; --frame-line: #383d47; }
+.site-footer .footer-surface { background: transparent; clip-path: none; padding: 0; }
+.cart-trigger, .cart-action, .cart-close {
+  --frame-step: 6px; --frame-half: 3px;
+  --frame-line: #775735; --frame-fill: #30291f;
+  color: #f5ce8a;
+  cursor: pointer;
+}
+.cart-add {
+  --frame-step: 7px; --frame-half: 3.5px;
+  --frame-line: #ffd47c; --frame-fill: #e9ad45;
+  color: #25190b;
+  cursor: pointer;
+}
+.cart-trigger:hover, .cart-action:hover, .cart-close:hover { --frame-line: #edb65e; --frame-fill: #443423; background: var(--frame-line); }
+.cart-add:hover { --frame-fill: #ffd17a; background: var(--frame-line); }
+EOF
+.site-footer .footer-inner { padding-block: 24px; }
+/* Extend the upper edge while keeping the footer content in place. */
+.site-footer { padding-top: 8px; }
+.cart-trigger:focus-visible, .cart-add:focus-visible, .cart-action:focus-visible, .cart-close:focus-visible {
+  outline: none;
+  --frame-line: #ffe09a;
+  background: var(--frame-line);
+}
+
+/* Draw the stepped outline above the content so fills cannot cover it. */
+:is(.about, .about-item, .about-details summary, .hero, .toc, .search-box,
+  .chapter, .chapter-index, .badges span, .plus-card, .plus-emblem, .product-card, .catalog-tab,
+  .site-footer, .footer, .cart-panel, .cart-trigger, .cart-add, .cart-action, .cart-close,
+  .language-trigger, .language-popover, .deal-badge, .currency-mark, .cart-count, .shop-toast)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background: var(--frame-line);
+  clip-path: var(--frame-ring);
+  pointer-events: none;
+}
+
+.deal-badge, .currency-mark, .cart-count, .shop-toast {
+  --frame-step: 5px; --frame-half: 2.5px;
+}
+.deal-badge { --frame-line: #ffdf8d; --frame-fill: #ffcc58; }
+.currency-mark { --frame-line: #4e805b; --frame-fill: #203b2c; }
+.cart-count { --frame-line: #8a683c; --frame-fill: #59432a; }
+.shop-toast { --frame-line: #b5823d; --frame-fill: #30291f; }

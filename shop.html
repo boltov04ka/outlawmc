@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101216">
+<title>Магазин — OUTLAWMC</title>
+<link rel="stylesheet" href="shop-empty.css">
+<link rel="stylesheet" href="pixel-frames.css">
+<link rel="stylesheet" href="shop-catalog.css">
+<link rel="stylesheet" href="site-ui.css">
+<link rel="stylesheet" href="site-motion.css">
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <a class="brand home-link" href="index.html"><img src="assets/brand.png" alt="OutlawMC" width="197" height="36"></a>
+    <nav class="menu" aria-label="Главное меню">
+      <a class="store-link" href="shop.html"><img src="assets/shop.png" alt="Магазин" width="124" height="44"></a>
+      <a class="social-link" href="https://discord.gg/sxZyCHKrxQ" target="_blank" rel="noopener noreferrer"><img src="assets/forum.png" alt="Форум" width="127" height="44"></a>
+      <a class="rules-link" href="rules.html"><img src="assets/rules.png" alt="Правила" width="128" height="44"></a>
+      <a class="social-link" href="https://discord.gg/VMtTcJazgv" target="_blank" rel="noopener noreferrer"><img src="assets/discord.png" alt="Discord" width="132" height="44"></a>
+      <a class="social-link" href="https://www.youtube.com/@deshrusts" target="_blank" rel="noopener noreferrer"><img src="assets/youtube.png" alt="YouTube" width="131" height="44"></a>
+      <a class="social-link" href="https://www.tiktok.com/@deshrust" target="_blank" rel="noopener noreferrer"><img src="assets/tiktok.png" alt="TikTok" width="114" height="44"></a>
+      <a class="social-link" href="https://discord.gg/MwZtKPTv7Q" target="_blank" rel="noopener noreferrer"><img src="assets/support.png" alt="Support" width="125" height="44"></a>
+    </nav>
+  </div>
+</header>
+<svg class="art-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="art-plus" viewBox="0 0 100 80">
+    <path fill="#5c3619" d="M35 7h30v5h12v12h7v28h-7v12H65v8H35v-8H23V52h-7V24h7V12h12z"/>
+    <path fill="#c78327" d="M35 9h30v6h10v11h6v24h-7v11H63v7H37v-7H25V50h-6V26h6V15h10z"/>
+    <path fill="#f4b84d" d="M36 13h27v5h10v10h5v19h-7v10H60v7H40v-7H28V47h-6V28h6V18h8z"/>
+    <path fill="#ffe18a" d="M36 16h25v4H37v5h-8v-5h7zM25 29h5v15h-5z"/>
+    <path fill="#9d581c" d="M46 23h9v12h13v9H55v13h-9V44H33v-9h13z"/>
+    <path fill="#fff0a4" d="M47 24h7v12h13v6H54v13h-7V42H35v-6h12z"/>
+  </symbol>
+  <symbol id="art-weapon" viewBox="0 0 100 80">
+    <path fill="#412329" d="M13 27h8v-6h56v5h9v8h4v25h-6v6H18v-5h-7V34h2z"/>
+    <path fill="#a8493e" d="M16 29h7v-5h52v5h9v7h3v20h-6v5H20v-5h-6V35h2z"/>
+    <path fill="#d97757" d="M19 28h7v-4h47v5h9v6H17z"/>
+    <path fill="#73352e" d="M15 39h70v5H15zM25 27h6v33h-6zM69 27h6v33h-6z"/>
+    <path fill="#eeb65e" d="M43 35h14v5h4v12h-5v4H44v-4h-5V40h4z"/>
+    <path fill="#6e3d27" d="M47 40h6v8h-6z"/>
+    <path fill="#f39b71" d="M21 30h16v3H21zM48 25h20v3H48z"/>
+  </symbol>
+  <symbol id="art-clothes" viewBox="0 0 100 80">
+    <path fill="#25344e" d="M13 27h8v-6h56v5h9v8h4v25h-6v6H18v-5h-7V34h2z"/>
+    <path fill="#466b9f" d="M16 29h7v-5h52v5h9v7h3v20h-6v5H20v-5h-6V35h2z"/>
+    <path fill="#7fa3d7" d="M19 28h7v-4h47v5h9v6H17z"/>
+    <path fill="#304b78" d="M15 39h70v5H15zM25 27h6v33h-6zM69 27h6v33h-6z"/>
+    <path fill="#b9d7ff" d="M42 32h5v3h6v-3h5l7 7-5 6-5-4v13H43V41l-5 4-5-6z"/>
+    <path fill="#83a8db" d="M45 43h9v9h-9z"/>
+  </symbol>
+</svg>
+<main class="catalog" data-no-i18n>
+  <div class="catalog-heading">
+    <div>
+      <div class="catalog-kicker">OUTLAWMC</div>
+      <h1 data-shop-text="title">Магазин</h1>
+      <p data-shop-text="subtitle">Привилегии, кейсы и игровая валюта</p>
+    </div>
+    <button class="cart-trigger" id="open-cart" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 4h3l2 11h12l3-8H6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="19" r="1.5"/><circle cx="18" cy="19" r="1.5"/></svg>
+      <span data-shop-text="cart">Корзина</span><span class="cart-count" id="cart-count">0</span>
+    </button>
+  </div>
+  <section id="server-info" class="server-info" data-no-i18n aria-labelledby="server-heading">
+    <div class="server-panel">
+      <h2 id="server-heading" data-server-text="title">Сервер OUTLAWMC</h2>
+      <div class="server-stats">
+        <div class="server-address-box">
+          <span data-server-text="ip">IP сервера</span>
+          <strong id="server-address"></strong>
+          <button id="copy-server-ip" class="server-copy" type="button" disabled data-server-text="copy" aria-live="polite">Скопировать</button>
+        </div>
+        <div><span data-server-text="online">Игроков в игре</span><strong id="server-online">—</strong></div>
+        <div><span data-server-text="status">Статус</span><strong id="server-status"></strong></div>
+        <div><span data-server-text="version">Версия Minecraft</span><strong id="server-version">—</strong></div>
+      </div>
+      <p class="server-opening" id="server-opening"><span data-server-text="opening">Открытие сервера</span> <time id="server-opening-date" datetime="2027-01-15">15 января 2027</time></p>
+      <h3 data-server-text="guide">Как зайти</h3>
+      <ol id="server-steps"></ol>
+    </div>
+  </section>
+  <div class="catalog-tabs" role="tablist" aria-label="Категории магазина">
+    <button class="catalog-tab" role="tab" id="tab-privileges" aria-controls="product-panel" data-category="privileges" aria-selected="true"><span data-shop-text="privileges">Привилегии</span></button>
+    <button class="catalog-tab" role="tab" id="tab-cases" aria-controls="product-panel" data-category="cases" aria-selected="false" tabindex="-1"><span data-shop-text="cases">Кейсы</span></button>
+    <button class="catalog-tab" role="tab" id="tab-currency" aria-controls="product-panel" data-category="currency" aria-selected="false" tabindex="-1"><span data-shop-text="currency">Валюта</span></button>
+  </div>
+  <section id="product-panel" role="tabpanel" aria-labelledby="tab-privileges">
+    <div class="product-grid" id="product-grid"></div>
+  </section>
+
+  <p class="shop-toast" id="shop-toast" role="status" aria-live="polite"></p>
+</main>
+<footer class="site-footer">
+  <div class="footer-surface">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img src="assets/brand.png" alt="OUTLAWMC" width="197" height="36">
+          <span class="footer-tag">Minecraft · Дикий Запад</span>
+        </div>
+        <label class="footer-language" data-no-i18n><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-5 5-5 13 0 18 5-5 5-13 0-18z"/></svg><select id="language-select" aria-label="Язык сайта">
+  <option value="ru">Русский</option>
+  <option value="en">English</option>
+  <option value="kk">Қазақша</option>
+  <option value="uk">Українська</option>
+</select></label>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2027 OUTLAWMC. Все права защищены.</p>
+        <p>OUTLAWMC — независимый игровой проект. Он не связан с Mojang Studios или Microsoft и не одобрен ими. Minecraft и связанные с ним обозначения принадлежат их соответствующим правообладателям.</p>
+      </div>
+    </div>
+  </div>
+</footer>
+<dialog id="cart-dialog" data-no-i18n aria-labelledby="cart-title">
+  <div class="cart-panel">
+    <div class="cart-head">
+      <h2 id="cart-title" data-shop-text="cart">Корзина</h2>
+      <button class="cart-close" id="close-cart" type="button" aria-label="Закрыть">×</button>
+    </div>
+    <div id="cart-items" class="cart-items"></div>
+    <p id="cart-empty" class="cart-empty" data-shop-text="empty">Корзина пуста.</p>
+    <div id="cart-summary" hidden>
+      <div class="cart-total"><span data-shop-text="total">Итого</span><strong id="cart-total">0 ₽</strong></div>
+      <button class="cart-add checkout" type="button" disabled data-shop-text="checkout">Оплата скоро</button>
+      <button class="cart-action clear-cart" id="clear-cart" type="button" data-shop-text="clear">Очистить корзину</button>
+    </div>
+  </div>
+</dialog>
+<script src="server-config.js"></script>
+<script src="server-info.js"></script>
+<script src="translations.js"></script>
+<script src="language.js"></script>
+<script src="shop-catalog.js"></script>
+<script>
+  const shopHeader = document.querySelector('header');
+  const updateShopHeader = () => shopHeader.classList.toggle('is-scrolled', window.scrollY > 0);
+  window.addEventListener('scroll', updateShopHeader, { passive: true });
+  updateShopHeader();
+</script>
+<script src="language-picker.js"></script>
+<script src="site-motion.js"></script>
+</body>
+</html>

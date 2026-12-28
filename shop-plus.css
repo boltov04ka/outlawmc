@@ -1,0 +1,38 @@
+.catalog { width: min(1200px, calc(100% - 32px)); margin: 0 auto; flex: 1; padding: clamp(28px, 4vw, 52px) 0 64px; }
+.catalog-heading { margin-bottom: 24px; }
+.catalog-kicker, .plus-label, .plus-price span { color: #e9b45d; }
+.catalog-kicker { font: 400 11px/1.8 "Press Start 2P", monospace; }
+.catalog-heading h1 { margin: 10px 0 4px; }
+.catalog-heading p, .plus-info p { color: #b7bdc9; margin: 0; }
+.plus-card {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr) minmax(190px, 250px);
+  gap: 24px;
+  align-items: start;
+  padding: clamp(20px, 3vw, 36px);
+  background: linear-gradient(120deg, #30271e, #20232b 65%);
+  border: 1px solid #775735;
+  clip-path: polygon(12px 0, calc(100% - 12px) 0, calc(100% - 12px) 6px, calc(100% - 6px) 6px,
+    calc(100% - 6px) 12px, 100% 12px, 100% calc(100% - 12px), calc(100% - 6px) calc(100% - 12px),
+    calc(100% - 6px) calc(100% - 6px), calc(100% - 12px) calc(100% - 6px), calc(100% - 12px) 100%,
+    12px 100%, 12px calc(100% - 6px), 6px calc(100% - 6px), 6px calc(100% - 12px), 0 calc(100% - 12px),
+    0 12px, 6px 12px, 6px 6px, 12px 6px);
+}
+.plus-emblem { display: grid; place-items: center; width: 96px; height: 96px; background: #3c3020; border: 1px solid #755331; }
+.plus-emblem svg { width: 72px; height: 72px; filter: drop-shadow(0 0 10px #e9ad5140); }
+.plus-label, .plus-price span { font-size: 13px; font-weight: 700; }
+.plus-info h2 { margin: 7px 0; color: #ffd27c; font: 400 clamp(24px, 3vw, 36px)/1.5 "Press Start 2P", monospace; }
+.plus-benefits { margin: 16px 0 0; padding: 0; list-style: none; display: grid; gap: 7px; }
+.plus-benefits li { display: flex; align-items: baseline; gap: 10px; }
+.plus-benefits li::before { content: "◆"; color: #e9b45d; font-size: 12px; }
+.plus-price { border-left: 1px solid #574737; padding-left: 24px; display: grid; justify-items: start; gap: 8px; align-self: center; }
+.plus-price strong { font: 400 23px/1.5 "Press Start 2P", monospace; color: #ffcf75; }
+.plus-price a { display: inline-block; padding: 9px 13px; background: #e9ad45; color: #25190b; font-weight: 750; text-decoration: none; transition: background .2s ease, transform .2s ease; }
+.plus-price a:hover { background: #ffd17a; transform: translateY(-2px); }
+@media (max-width: 760px) {
+  .plus-card { grid-template-columns: 64px minmax(0,1fr); gap: 14px; }
+  .plus-emblem { width: 60px; height: 60px; }
+  .plus-emblem svg { width: 46px; height: 46px; }
+  .plus-price { grid-column: 1 / -1; border-left: 0; border-top: 1px solid #574737; padding: 12px 0 0; }
+}
+@media (prefers-reduced-motion: reduce) { .plus-price a { transition: none; } }
