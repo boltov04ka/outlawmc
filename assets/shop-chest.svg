@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 130" shape-rendering="crispEdges">
+  <path fill="#12151e" opacity=".5" d="M20 110h83v5H20zM30 115h65v4H30z"/>
+  <path fill="#3c2419" d="M18 57h65v-5h9v-8h9v-8h10v47h-7v7h-9v8h-9v9H26v-4h-8z"/>
+  <path fill="#85502c" d="M22 62h62v40H26v-4h-4z"/>
+  <path fill="#a96b39" d="M26 65h54v32H26z"/>
+  <path fill="#bd8247" d="M26 67h54v5H26zM30 76h46v3H30zM26 85h54v4H26zM30 93h46v3H30z"/>
+  <path fill="#714326" d="M84 62h7v-6h8v-7h8v33h-7v7h-8v7h-8z"/>
+  <path fill="#8d5630" d="M88 66h6v-5h7v-6h5v8h-6v7h-6v7h-6zM88 84h7v-6h7v-6h4v8h-6v7h-7v7h-5z"/>
+  <path fill="#4e2b1a" d="M18 56h5v-8h7v-8h8v-8h9v-5h43v4h12v4h9v9h5v10h-6v7h-9v6h-9v7H23v-5h-5z"/>
+  <path fill="#a46634" d="M24 55h6v-8h7v-7h8v-7h42v4h13v4h9v8h-5v6h-9v7h-9v7H24z"/>
+  <path fill="#d29650" d="M31 52h7v-8h8v-7h39v4h12v4h8v5H94v7H38v5h-7z"/>
+  <path fill="#e4ae68" d="M40 45h8v-5h35v4h12v4H42v5h-7v-4h5z"/>
+  <path fill="#bd7c3e" d="M32 58h51v6H29v-3h3zM87 51h10v5h-7v6h-8v4h-7v-5h7v-6h5z"/>
+  <path fill="#5b361c" d="M29 45h8v-8h8v-6h8v4h-6v8h-7v8h-7v12h-8V52h4zM68 31h8v4h7v5h7v7h6v9h-7v8h-7v-8h5v-8h-6v-6h-7v-5h-6z"/>
+  <path fill="#e5aa42" d="M30 44h7v-7h8v-4h5v4h-6v7h-7v8h-6v12h-7V54h6zM70 32h6v4h7v5h6v7h5v8h-7v7h-7v-5h6v-8h-5v-7h-6v-5h-5z"/>
+  <path fill="#ffda72" d="M32 45h5v-7h7v-4h5v3h-5v7h-7v8h-5zM72 33h5v4h6v4h-6v-4h-5z"/>
+  <path fill="#5a321c" d="M45 64h18v5h4v15h-5v5H47v-5h-5V69h3z"/>
+  <path fill="#f3bc4c" d="M47 65h14v5h4v11h-5v5H48v-5h-4V70h3z"/>
+  <path fill="#ffdf80" d="M48 67h12v4H48zM46 72h4v7h-4z"/>
+  <path fill="#795021" d="M53 72h5v5h-1v5h-4v-5h-1v-4h1z"/>
+  <path fill="#9a5b16" d="M119 22h12v3h4v15h-4v4h-12v-4h-4V25h4zM130 82h12v3h4v15h-4v4h-12v-4h-4V85h4z"/>
+  <path fill="#f5b934" d="M119 20h11v3h4v13h-4v4h-11v-4h-4V24h4zM130 80h11v3h4v13h-4v4h-11v-4h-4V84h4z"/>
+  <path fill="#ffdb70" d="M120 23h9v3h3v8h-3v3h-9v-3h-3v-8h3zM131 83h9v3h3v8h-3v3h-9v-3h-3v-8h3z"/>
+  <path fill="#d68a20" d="M124 25h3v10h-3zM135 85h3v10h-3z"/>
+  <path fill="#ffe29a" d="M13 22h3v4h4v3h-4v4h-3v-4H9v-3h4zM103 12h3v3h3v3h-3v3h-3v-3h-3v-3h3zM145 53h3v3h3v3h-3v3h-3v-3h-3v-3h3z"/>
+</svg>
