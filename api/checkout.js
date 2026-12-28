@@ -13,6 +13,20 @@ const names = {
 };
 const normalizeName = value => String(value || '').normalize('NFKC').trim().toLowerCase()
   .replace(/(?<=\d)[\s\u00a0]+(?=\d)/g, '').replace(/\s+/g, ' ');
+function matchesName(id, value) {
+  const name = normalizeName(value);
+  if (name === normalizeName(names[id])) return true;
+  const caseName = /кейс|сундук|case|chest/.test(name);
+  if (id === 'weapon') return caseName && /оруж|револьвер|пистолет|weapon/.test(name);
+  if (id === 'clothes') return caseName && /одежд|костюм|наряд|clothing/.test(name);
+  if (id.startsWith('money-')) {
+    const amount = id.slice(6);
+    const hasAmount = new RegExp('(?:^|\\D)' + amount + '(?!\\d)').test(name);
+    const hasCurrency = /доллар|валют|\$|usd|dollars?/.test(name) || /^\d+$/.test(name);
+    return hasAmount && hasCurrency;
+  }
+  return false;
+}
 const base = 'https://api.millida.net/v2/merchant';
 const site = 'https://outlawmc.vercel.app';
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -62,7 +76,7 @@ module.exports = async function handler(req, res) {
     if (!Array.isArray(products)) throw new Error('configuration');
     const used = new Set(), servers = new Set(), items = [];
     for (const { id, quantity } of body.items) {
-      const named = products.filter(p => normalizeName(p.name) === normalizeName(names[id]));
+      const named = products.filter(p => matchesName(id, p.name));
       const matches = named.filter(p => p.priceKopecks === prices[id] * 100);
       if (matches.length !== 1) return res.status(409).json({ error:'product_mismatch', item:id });
       const product = matches[0];
