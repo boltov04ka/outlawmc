@@ -12,11 +12,19 @@
     uk:{ nick:'Нік Minecraft', pay:'Сплатити', wait:'Створюємо рахунок…', unavailable:'Оплата недоступна. Спробуйте пізніше.', invalid:'Перевірте нік і кількість товарів (до 99 кожного).', returned:'Ви повернулися зі сторінки оплати. Перевірте результат у Millida. Кошик збережено.' }
   };
   const t = () => copy[document.documentElement.lang] || copy.ru;
-  let busy = false, fingerprint = '', requestId = '', messageKey = '';
+  const errors = {
+    ru:{ product_mismatch:'Проверьте название, цену и варианты товара', different_servers:'Товары привязаны к разным серверам. Привяжите их к одному серверу в Millida.', millida_rejected:'Millida отклонила счёт. Попробуйте позже или проверьте журнал Vercel.' },
+    en:{ product_mismatch:'Check the product name, price and variants', different_servers:'Products belong to different servers. Assign them to one server in Millida.', millida_rejected:'Millida rejected the invoice. Try later or check Vercel logs.' },
+    kk:{ product_mismatch:'Тауардың атауын, бағасын және нұсқаларын тексеріңіз', different_servers:'Тауарлар әртүрлі серверлерге тіркелген. Millida ішінде бір серверге тіркеңіз.', millida_rejected:'Millida шотты қабылдамады. Кейінірек қайталаңыз немесе Vercel журналын тексеріңіз.' },
+    uk:{ product_mismatch:'Перевірте назву, ціну та варіанти товару', different_servers:'Товари прив’язані до різних серверів. Прив’яжіть їх до одного сервера в Millida.', millida_rejected:'Millida відхилила рахунок. Спробуйте пізніше або перевірте журнал Vercel.' }
+  };
+  let busy = false, fingerprint = '', requestId = '', messageKey = '', messageItem = '';
   function localize() {
     label.textContent = t().nick;
     button.textContent = busy ? t().wait : t().pay;
-    message.textContent = messageKey ? t()[messageKey] : '';
+    const e = errors[document.documentElement.lang] || errors.ru;
+    const product = messageItem && window.OUTLAW_PRODUCT_NAME ? window.OUTLAW_PRODUCT_NAME(messageItem) : '';
+    message.textContent = e[messageKey] ? e[messageKey] + (product ? ' — ' + product : '') : messageKey ? t()[messageKey] : '';
   }
   if (new URLSearchParams(location.search).get('payment') === 'return') messageKey = 'returned';
   document.addEventListener('outlawmc:language', localize);
@@ -30,13 +38,20 @@
     }
     const next = JSON.stringify([nickname, items]);
     if (next !== fingerprint) { fingerprint = next; requestId = crypto.randomUUID(); }
-    busy = true; button.disabled = true; messageKey = ''; localize();
+    busy = true; button.disabled = true; messageKey = ''; messageItem = ''; localize();
     try {
       const response = await fetch('/api/checkout', {
         method:'POST', headers:{ 'Content-Type':'application/json' },
         body:JSON.stringify({ nickname, items, requestId })
       });
-      if (!response.ok) throw new Error('checkout');
+      if (!response.ok) {
+        const problem = await response.json().catch(() => ({}));
+        if (['product_mismatch','different_servers','millida_rejected'].includes(problem.error)) {
+          messageKey = problem.error; messageItem = problem.error === 'product_mismatch' ? problem.item : '';
+          return;
+        }
+        throw new Error('checkout');
+      }
       const result = await response.json();
       const url = new URL(result.paymentUrl);
       if (url.protocol !== 'https:' || !['millida.trade','www.millida.trade','millida.net','www.millida.net'].includes(url.hostname)) throw new Error('url');
