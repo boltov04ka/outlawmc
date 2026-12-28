@@ -126,7 +126,12 @@
     <p id="cart-empty" class="cart-empty" data-shop-text="empty">Корзина пуста.</p>
     <div id="cart-summary" hidden>
       <div class="cart-total"><span data-shop-text="total">Итого</span><strong id="cart-total">0 ₽</strong></div>
-      <button class="cart-add checkout" type="button" disabled data-shop-text="checkout">Оплата скоро</button>
+      <form id="checkout-form" data-no-i18n>
+        <label for="minecraft-nickname" id="nickname-label">Ник Minecraft</label>
+        <input id="minecraft-nickname" name="nickname" autocomplete="off" minlength="3" maxlength="16" pattern="[A-Za-z0-9_]{3,16}" required>
+        <button class="cart-add checkout" type="submit" id="pay-button">Оплатить</button>
+        <p id="checkout-message" role="status" aria-live="polite"></p>
+      </form>
       <button class="cart-action clear-cart" id="clear-cart" type="button" data-shop-text="clear">Очистить корзину</button>
     </div>
   </div>
@@ -136,6 +141,7 @@
 <script src="translations.js"></script>
 <script src="language.js"></script>
 <script src="shop-catalog.js"></script>
+<script src="checkout.js"></script>
 <script>
   const shopHeader = document.querySelector('header');
   const updateShopHeader = () => shopHeader.classList.toggle('is-scrolled', window.scrollY > 0);
