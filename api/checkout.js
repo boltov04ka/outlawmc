@@ -5,6 +5,14 @@ const prices = {
   'money-1000':25, 'money-5000':115, 'money-10000':230,
   'money-25000':470, 'money-100000':999
 };
+const names = {
+  plus:'PLUS', prime:'PRIME', weapon:'Кейс с оружием', clothes:'Кейс с одеждой',
+  'money-1000':'1000 долларов', 'money-5000':'5000 долларов',
+  'money-10000':'10000 долларов', 'money-25000':'25000 долларов',
+  'money-100000':'100000 долларов'
+};
+const normalizeName = value => String(value || '').normalize('NFKC').trim().toLowerCase()
+  .replace(/(?<=\d)[\s\u00a0]+(?=\d)/g, '').replace(/\s+/g, ' ');
 const base = 'https://api.millida.net/v2/merchant';
 const site = 'https://outlawmc.vercel.app';
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -25,7 +33,7 @@ module.exports = async function handler(req, res) {
   if (req.headers.origin !== site || !String(req.headers['content-type'] || '').toLowerCase().startsWith('application/json')) {
     return res.status(403).json({ error:'origin' });
   }
-  if (!process.env.MILLIDA_API_KEY || !process.env.MILLIDA_PRODUCT_IDS) return res.status(503).json({ error:'not_configured' });
+  if (!process.env.MILLIDA_API_KEY) return res.status(503).json({ error:'not_configured' });
   let body;
   try {
     body = typeof req.body === 'string' ? JSON.parse(req.body) : req.body;
@@ -41,13 +49,13 @@ module.exports = async function handler(req, res) {
   } catch (_) { return res.status(400).json({ error:'invalid_order' }); }
 
   try {
-    const ids = JSON.parse(process.env.MILLIDA_PRODUCT_IDS);
     const products = await millida('/products');
-    if (!ids || typeof ids !== 'object' || !Array.isArray(products)) throw new Error('configuration');
+    if (!Array.isArray(products)) throw new Error('configuration');
     const used = new Set();
     const items = body.items.map(({ id, quantity }) => {
-      const productId = ids[id];
-      const product = products.find(p => p.id === productId);
+      const matches = products.filter(p => normalizeName(p.name) === normalizeName(names[id]) && p.priceKopecks === prices[id] * 100);
+      const product = matches.length === 1 ? matches[0] : null;
+      const productId = product?.id;
       if (typeof productId !== 'string' || used.has(productId) || !product
         || product.priceKopecks !== prices[id] * 100 || (Array.isArray(product.variants) && product.variants.length)) {
         throw new Error('configuration');
