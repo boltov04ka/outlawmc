@@ -108,6 +108,14 @@
 .cart-quantity .cart-action { padding: 6px 10px; }
 .cart-total { margin-bottom: 16px; }
 .checkout, .clear-cart { width: 100%; margin-top: 8px; padding: 10px 14px; }
+#checkout-form { display: grid; gap: 6px; }
+#checkout-form label { color: #c9d0dc; font-size: 14px; font-weight: 700; }
+#minecraft-nickname {
+  width: 100%; min-width: 0; padding: 10px 12px; background: #171b22;
+  border: 1px solid #545b68; color: #f0f1f5; font: inherit;
+}
+#checkout-message { margin: 0; color: #ffd18a; font-size: 14px; }
+#checkout-message:empty { display: none; }
 @media (max-width: 570px) {
   .product-art svg { width: 145px; height: 116px; }
 }
