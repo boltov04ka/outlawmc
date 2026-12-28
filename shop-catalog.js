@@ -37,6 +37,7 @@
   const toast = document.getElementById('shop-toast');
   const storageKey = 'outlawmc-cart-v2';
   let category = 'privileges', cart = {}, toastTimer;
+  window.OUTLAW_CART_ITEMS = () => products.filter(p => cart[p.id] > 0).map(p => ({ id:p.id, quantity:cart[p.id] }));
   try {
     const saved = JSON.parse(localStorage.getItem(storageKey) || 'null');
     if (saved && typeof saved === 'object' && !Array.isArray(saved)) {
