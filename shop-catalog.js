@@ -52,6 +52,10 @@
   const currencies = { ru:'RUB', en:'USD', kk:'KZT', uk:'UAH' };
   const locales = { ru:'ru-RU', en:'en-US', kk:'kk-KZ', uk:'uk-UA' };
   const name = p => p.amount ? number(p.amount) + ' ' + lang().dollars : lang()[p.id];
+  window.OUTLAW_PRODUCT_NAME = id => {
+    const product = products.find(p => p.id === id);
+    return product ? name(product) : '';
+  };
   const rateKey = 'outlawmc-rates-rub-v2';
   let rateData = null;
   const validRates = data => data && ['USD','KZT','UAH'].every(code => Number.isFinite(data.rates?.[code]) && data.rates[code] > 0)
